@@ -1,0 +1,11 @@
+graph G
+{
+  c0_0--c0_1[label="1"]
+  c0_0--c1_0[label="1"]
+  c0_2--c1_2[label="1"]
+  c1_0--c1_1[label="1"]
+  c1_0--c2_0[label="1"]
+  c1_2--c2_2[label="1"]
+  c2_0--c2_1[label="1"]
+  c2_1--c2_2[label="1"]
+}
