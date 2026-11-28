@@ -6,7 +6,7 @@ package com.mycompany.laberinto;
 import java.util.Scanner;
 /**
  *
- * @author PC  LUIS
+ * @author Angel
  */
 public class Laberinto {
 
@@ -14,6 +14,7 @@ public class Laberinto {
             Scanner sc = new Scanner(System.in);
             int opcion=0;
             String texto = cargaArchivo("laberinto.txt");
+            LaberintoListas lab = new LaberintoListas(texto);
             
             
             if (texto == null) { 
@@ -39,7 +40,27 @@ public class Laberinto {
                             System.out.println("Que laberinto desea cargar?");
                             break;
                         case 2:
-                            
+                            lab.DFS("E", "S");
+                            break;
+                        case 3:
+                            lab.BFS("E", "S");
+                            break;
+                        case 4:
+                            System.out.println(lab.caminoMasCorto("E", "S"));
+                            break;
+                        case 5:
+                            System.out.println("DFS/////// ");
+                            lab.DFS("E", "S");
+                            System.out.println(" ");
+                            System.out.println("BFS/////// ");
+                            lab.BFS("E", "S");
+                            System.out.println(" ");
+                            System.out.println("Dijkstra//// ");
+                            System.out.println(lab.caminoMasCorto("E", "S"));
+                            System.out.println(" ");
+                            break;
+                        case 6:
+                            System.out.println("Gracias por usar la app de laberinto!");
                             break;
                     }
                 } catch (java.util.InputMismatchException e){
