@@ -182,12 +182,16 @@ public class LaberintoListas {
 
         System.out.println("Recorrido BFS desde " + verticeInicial + " hasta " + verticeFinal + ":");
         Queue<Nodos> queue = new LinkedList<>();
+        ArrayList<String> pathWay = new ArrayList<>();
         queue.add(nodoInicial);
         int cantVueltas = 0;
-
+        Nodos nodoActual = null;
         while (!queue.isEmpty()) {
             cantVueltas++;
-            Nodos nodoActual = queue.poll();
+            Nodos nodoViejo = nodoActual;
+            nodoActual = queue.poll();
+            pathWay.add(" ("+obtenerIndiceNodo(nodoViejo)+ "), ("+obtenerIndiceNodo(nodoActual)+") -");
+            
             if (!nodoActual.isVisitado()) {
                 nodoActual.setVisitado(true);
                 System.out.print(nodoActual.getNombre() + " ");
@@ -204,6 +208,10 @@ public class LaberintoListas {
                 }
             }
         }
+        for (String paso : pathWay) {
+            System.out.println(paso);
+        }
+        
         cantVueltasBFS = cantVueltas;
     }
     

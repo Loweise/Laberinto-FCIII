@@ -13,16 +13,8 @@ public class Laberinto {
     public static void main(String[] args) {
             Scanner sc = new Scanner(System.in);
             int opcion=0;
-            String texto = cargaArchivo("laberinto.txt");
-            LaberintoListas lab = new LaberintoListas(texto);
-            
-            
-            if (texto == null) { 
-                System.out.println("El archivo esta vacio");
-                return;
-            }
-            System.out.println("Contenido del archivo:\n" + texto);
-        
+            boolean laberintoCargado = false;
+            LaberintoListas lab = null;
             
             do {
                 
@@ -35,20 +27,34 @@ public class Laberinto {
                 System.out.println("6.-Salir");
                 try { 
                     opcion = sc.nextInt();
+                    sc.nextLine();
                     switch(opcion) {
                         case 1:
-                            System.out.println("Que laberinto desea cargar?");
+                            System.out.println("Cargando laberinto");
+                            String texto = cargaArchivo("laberinto.txt");
+                            System.out.println("Laberinto cargado exitosamente");
+                            if (texto == null) { 
+                                System.out.println("El archivo esta vacio");
+                                return;
+                            }
+                            lab = new LaberintoListas(texto);
+                            System.out.println("Contenido del archivo:\n" + texto);
+                            laberintoCargado = true;
                             break;
                         case 2:
+                            if (!laberintoCargado) { System.out.println("Se necesita cargar el laberinto primero"); break; }
                             lab.DFS("E", "S");
                             break;
                         case 3:
+                            if (!laberintoCargado) { System.out.println("Se necesita cargar el laberinto primero"); break; }
                             lab.BFS("E", "S");
                             break;
                         case 4:
+                            if (!laberintoCargado) { System.out.println("Se necesita cargar el laberinto primero"); break; }
                             System.out.println(lab.caminoMasCorto("E", "S"));
                             break;
                         case 5:
+                            if (!laberintoCargado) { System.out.println("Se necesita cargar el laberinto primero"); break; }
                             System.out.println("DFS/////// ");
                             lab.DFS("E", "S");
                             System.out.println(" ");
